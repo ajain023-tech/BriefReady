@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BriefReady - Round 2 Project</title>
+<style>
+  @page { size: 1308px 924px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Helvetica Neue", Arial, sans-serif; color: #14213d; }
+  .slide { width: 1308px; height: 924px; position: relative; padding: 70px 74px 0; page-break-after: always; overflow: hidden; background: #fff; }
+  .slide:last-child { page-break-after: auto; }
+  .slide::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 12px; background: #13213d; }
+  .kick { color: #2f6fe4; font-weight: 700; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 10px; }
+  h2 { font-size: 44px; font-weight: 800; margin-bottom: 18px; }
+  p.lead { font-size: 18px; line-height: 1.55; color: #26324a; max-width: 1150px; }
+  .foot { position: absolute; left: 74px; right: 74px; bottom: 38px; display: flex; justify-content: space-between; font-size: 13px; color: #6b7488; }
+  .row { display: flex; gap: 30px; }
+  .card { flex: 1; background: #eef3fd; border-top: 8px solid #2f6fe4; border-radius: 0 0 14px 14px; padding: 24px 24px 26px; }
+  .card h3 { font-size: 19px; margin-bottom: 12px; }
+  .card p, .card li { font-size: 15.5px; line-height: 1.55; color: #2a3550; }
+  .num { display: inline-flex; width: 34px; height: 34px; border-radius: 50%; background: #2f6fe4; color: #fff; font-weight: 700; align-items: center; justify-content: center; margin-right: 10px; font-size: 15px; }
+  .note { background: #eef3fd; border-radius: 12px; padding: 18px 24px; font-size: 16px; line-height: 1.5; }
+  ul.b { list-style: none; }
+  ul.b li { position: relative; padding-left: 22px; margin-bottom: 11px; font-size: 16.5px; line-height: 1.45; }
+  ul.b li::before { content: ""; position: absolute; left: 4px; top: 9px; width: 7px; height: 7px; border-radius: 50%; background: #2f6fe4; }
+  .done li::before { content: "\2713"; background: none; color: #16a34a; font-weight: 800; top: 0; left: 0; width: auto; height: auto; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 20px; background: #dcfce7; color: #166534; margin-left: 8px; vertical-align: middle; }
+  /* title */
+  .title { background: #13213d; color: #fff; padding-top: 220px; }
+  .title::before { display: none; }
+  .title .bar { width: 108px; height: 9px; background: #2f6fe4; margin-bottom: 44px; }
+  .title h1 { font-size: 84px; font-weight: 800; letter-spacing: -1px; }
+  .title .sub { font-size: 31px; color: #c3d2f0; margin-top: 12px; }
+  .title .meta { position: absolute; left: 74px; bottom: 118px; font-size: 17px; color: #c3d2f0; line-height: 1.85; }
+  .title .meta b { color: #fff; }
+  /* flow */
+  .flow { display: flex; align-items: stretch; gap: 0; margin-top: 30px; }
+  .fstep { flex: 1; background: #eef3fd; border-radius: 14px; padding: 20px 18px; text-align: center; }
+  .fstep.ai { background: #13213d; color: #fff; }
+  .fstep.ai p { color: #c3d2f0; }
+  .fstep h4 { font-size: 17px; margin-bottom: 8px; }
+  .fstep p { font-size: 13.5px; line-height: 1.45; color: #3a4660; }
+  .arrow { width: 34px; display: flex; align-items: center; justify-content: center; color: #2f6fe4; font-size: 26px; font-weight: 700; }
+  .loop { margin: 18px 0 0; text-align: center; font-size: 15px; color: #2f6fe4; font-weight: 700; }
+  /* screenshots */
+  .shot { border: 1px solid #d5dcea; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 24px rgba(19,33,61,.12); background: #f6f8fc; }
+  .shot img { display: block; width: 100%; }
+  .cap { font-size: 15px; line-height: 1.5; color: #2a3550; }
+  .cap b { color: #14213d; }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  td, th { text-align: left; padding: 8px 12px; border-bottom: 1px solid #dfe5f1; }
+  th { background: #13213d; color: #fff; font-weight: 700; }
+  code { font-family: Menlo, Consolas, monospace; font-size: 13.5px; color: #1e3a8a; }
+  .link { display: flex; align-items: center; background: #eef3fd; border-radius: 12px; padding: 22px 28px; margin-bottom: 18px; font-size: 19px; }
+  .link b { width: 300px; }
+  .link span { color: #1d4ed8; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide title">
+  <div class="bar"></div>
+  <h1>BriefReady</h1>
+  <div class="sub">Paste a messy client request. Get a clear, editable project brief.</div>
+  <div class="meta">
+    <b>CodeWarriors India 2026 - National Hackathon &nbsp;|&nbsp; Round 2: Functional Product Development</b><br>
+    Tracks: Agentic AI &nbsp;+&nbsp; Full-Stack Product Engineering<br>
+    Team anushkaj2100 &nbsp;·&nbsp; Anushka Jain (Team Leader - Backend &amp; AI) &nbsp;|&nbsp; Yug Thakral (Frontend)<br>
+    Live: <b>{{LIVE_URL}}</b> &nbsp;·&nbsp; Code: <b>github.com/ajain023-tech/BriefReady</b>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kick">Why this matters</div>
+  <h2>The problem</h2>
+  <p class="lead">Most projects start with a client message that is vague, scattered or incomplete - a WhatsApp note, an email thread or call notes. Before any work begins, someone has to turn it into a proper brief, and whatever is missing comes back later as rework.</p>
+  <div class="row" style="margin-top:56px">
+    <div class="card"><h3>Missing details</h3><p>Budget, deadline, target users and must-have features are often never stated. The gaps surface only mid-project.</p></div>
+    <div class="card"><h3>Slow and manual</h3><p>Freelancers, agencies and student teams spend hours rewriting requests and going back and forth with the client.</p></div>
+    <div class="card"><h3>Costly misunderstandings</h3><p>A brief built on assumptions leads to rework, scope creep and disputes over what was actually agreed.</p></div>
+  </div>
+  <p class="lead" style="margin-top:46px"><b>Who faces it:</b> freelancers, small agencies, startup teams and student developers who take on client work.</p>
+  <div class="foot"><span>BriefReady | Team anushkaj2100 | CodeWarriors India 2026</span><span>2</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="kick">Round 1 → Round 2</div>
+  <h2>From proposal to working product</h2>
+  <p class="lead">Everything we proposed as the Round 2 core in Round 1 is now built, tested and usable end to end.</p>
+  <div class="row" style="margin-top:34px">
+    <div style="flex:1">
+      <ul class="b done">
+        <li><b>Request input</b> - paste any email, chat or notes (English or Hinglish), with ready-made samples</li>
+        <li><b>AI extraction</b> - overview, goals, target users, scope in/out, deliverables, constraints, timeline, budget</li>
+        <li><b>Gap detection</b> - missing / vague parts rated high, medium or low and highlighted on the brief</li>
+        <li><b>Clarifying questions</b> - ready-to-send list with one-click "Copy message"</li>
+        <li><b>Editable brief</b> - every section editable; add or remove items</li>
+      </ul>
+    </div>
+    <div style="flex:1">
+      <ul class="b done">
+        <li><b>Refine with answers</b> - answer per question or paste the client's whole reply; the agent updates the brief and re-checks it</li>
+        <li><b>Saved briefs</b> - secure accounts (bcrypt + JWT), briefs stored per user in MongoDB</li>
+        <li><b>Export</b> - copy as Markdown, download .md, print / save as PDF</li>
+        <li><b>Completeness score</b> - shows how ready the brief is to start work <span class="tag">extra</span></li>
+        <li><b>Version history</b> - every change saved with a note <span class="tag">pulled in from Round 3</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>BriefReady | Team anushkaj2100 | CodeWarriors India 2026</span><span>3</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="kick">The central workflow</div>
+  <h2>How the agent works</h2>
+  <p class="lead">Not one prompt and one answer: the agent works in steps, checks its own output, and rebuilds the brief when new information arrives.</p>
+  <div class="flow">
+    <div class="fstep"><h4>1. Paste</h4><p>User pastes the raw client request</p></div>
+    <div class="arrow">→</div>
+    <div class="fstep ai"><h4>2. Extract</h4><p>Gemini fills a fixed brief schema; never invents budgets, dates or features</p></div>
+    <div class="arrow">→</div>
+    <div class="fstep ai"><h4>3. Self-review</h4><p>Agent checks its own draft for missing, vague or contradictory parts and writes client questions</p></div>
+    <div class="arrow">→</div>
+    <div class="fstep"><h4>4. Clarify</h4><p>User sends questions, collects answers or the client's full reply</p></div>
+    <div class="arrow">→</div>
+    <div class="fstep ai"><h4>5. Refine</h4><p>Agent merges answers into the brief, then reviews it again</p></div>
+    <div class="arrow">→</div>
+    <div class="fstep"><h4>6. Deliver</h4><p>Edit, track versions, export</p></div>
+  </div>
+  <div class="loop">↺ Steps 3-5 repeat until the brief has no open gaps</div>
+  <div class="row" style="margin-top:36px">
+    <div class="note" style="flex:1"><b>Validated output.</b> Every AI response is parsed and normalised against the brief schema before saving, so a bad model reply can never break the app.</div>
+    <div class="note" style="flex:1"><b>Always works.</b> If Gemini is unavailable, a rule-based demo engine runs the same extract → review → refine steps.</div>
+    <div class="note" style="flex:1"><b>Honest score.</b> Completeness is capped by how many sections are actually filled, so the agent can't over-rate its own draft.</div>
+  </div>
+  <div class="foot"><span>BriefReady | Team anushkaj2100 | CodeWarriors India 2026</span><span>4</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="kick">Product walkthrough · 1</div>
+  <h2>First draft: brief, gaps and questions</h2>
+  <div class="row" style="margin-top:6px; align-items:flex-start">
+    <div class="shot" style="flex:1.55; height:640px"><img src="../screenshots/brief.png" alt="Brief view"></div>
+    <div style="flex:1" class="cap">
+      <p style="margin-bottom:16px">The client wrote: <i>"hi i need a website for my bakery in noida, people should see our menu and order cakes online and pay with upi… before diwali, budget 25k"</i></p>
+      <ul class="b">
+        <li><b>Structured brief</b> - deliverables, in-scope features, constraints, timeline and budget pulled out of one chat message</li>
+        <li><b>Completeness ring</b> - 85% ready</li>
+        <li><b>Gaps</b> - target users and out-of-scope items missing, marked "needs info" on the brief itself</li>
+        <li><b>Questions for the client</b> - answer each one, or paste the client's full WhatsApp / email reply</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>BriefReady | Team anushkaj2100 | CodeWarriors India 2026</span><span>5</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="kick">Product walkthrough · 2</div>
+  <h2>After refining with the client's answers</h2>
+  <div class="row" style="margin-top:6px; align-items:flex-start">
+    <div class="shot" style="flex:1.55; height:640px"><img src="../screenshots/refined.png" alt="Refined brief"></div>
+    <div style="flex:1" class="cap">
+      <p style="margin-bottom:16px">The client answered two questions: <i>"Families and office workers in Noida"</i> and <i>"No delivery tracking, no mobile app"</i>.</p>
+      <ul class="b">
+        <li>Agent merged the answers into <b>Target users</b> and <b>Out of scope</b></li>
+        <li>It re-ran its review: <b>0 gaps, 0 open questions</b></li>
+        <li>Completeness rose <b>85% → 100%</b></li>
+        <li>The change is saved in <b>History (2)</b>; the answered questions are kept for the record</li>
+        <li><b>Export</b> tab gives the final brief as Markdown or PDF</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>BriefReady | Team anushkaj2100 | CodeWarriors India 2026</span><span>6</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="kick">How it is built</div>
+  <h2>Architecture &amp; tech stack</h2>
+  <div class="flow" style="margin-top:14px">
+    <div class="fstep"><h4>React 18 + Vite</h4><p>Landing, auth, dashboard, new brief, brief editor · Vercel</p></div>
+    <div class="arrow">→</div>
+    <div class="fstep"><h4>Node.js + Express</h4><p>REST API, JWT auth, validation, rate limits · Render</p></div>
+    <div class="arrow">→</div>
+    <div class="fstep ai"><h4>BriefReady agent</h4><p>extract → review → refine · Gemini 2.5 Flash (JSON) + fallback</p></div>
+    <div class="arrow">→</div>
+    <div class="fstep"><h4>MongoDB Atlas</h4><p>Users, briefs, gaps, questions, versions</p></div>
+  </div>
+  <div class="row" style="margin-top:34px">
+    <div style="flex:1">
+      <table>
+        <tr><th>Method</th><th>Route</th><th>Purpose</th></tr>
+        <tr><td>POST</td><td><code>/api/auth/register</code> · <code>/login</code></td><td>Accounts, JWT</td></tr>
+        <tr><td>POST</td><td><code>/api/briefs/analyze</code></td><td>Raw request → agent → saved brief</td></tr>
+        <tr><td>PUT</td><td><code>/api/briefs/:id</code></td><td>Save edits and answers</td></tr>
+        <tr><td>POST</td><td><code>/api/briefs/:id/refine</code></td><td>Merge answers, re-review</td></tr>
+        <tr><td>POST</td><td><code>/api/briefs/:id/review</code></td><td>Re-run quality check</td></tr>
+        <tr><td>GET / DELETE</td><td><code>/api/briefs</code> · <code>/:id</code></td><td>List, open, delete</td></tr>
+      </table>
+    </div>
+    <div style="flex:.8">
+      <ul class="b">
+        <li><b>Stack:</b> MongoDB, Express, React, Node.js (MERN)</li>
+        <li><b>AI:</b> Google Gemini via REST with JSON output and a fixed schema per step</li>
+        <li><b>Ownership:</b> Anushka - backend, API &amp; AI agent; Yug - frontend &amp; UX</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>BriefReady | Team anushkaj2100 | CodeWarriors India 2026</span><span>7</span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="kick">Quality</div>
+  <h2>Reliability, security &amp; testing</h2>
+  <div class="row" style="margin-top:30px">
+    <div class="card"><h3>Reliable AI</h3><ul class="b">
+      <li>Schema validation of every model reply</li>
+      <li>Handles fenced / malformed JSON</li>
+      <li>45 s timeout, automatic fallback engine</li>
+      <li>Engine shown on each brief (gemini / demo)</li></ul></div>
+    <div class="card"><h3>Secure</h3><ul class="b">
+      <li>Passwords hashed with bcrypt</li>
+      <li>JWT sessions; users only see their own briefs</li>
+      <li>Rate limits on AI and auth routes</li>
+      <li>CORS locked to the frontend; input size limits</li></ul></div>
+    <div class="card"><h3>Tested</h3><ul class="b">
+      <li>6 automated agent tests (<code>npm test</code>)</li>
+      <li>End-to-end API run: register → analyze → refine → edit → re-check → delete</li>
+      <li>Hinglish and messy inputs covered by samples</li></ul></div>
+  </div>
+  <div class="foot"><span>BriefReady | Team anushkaj2100 | CodeWarriors India 2026</span><span>8</span></div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <div class="kick">Our commitment</div>
+  <h2>Three improvements for Round 3</h2>
+  <div class="row" style="margin-top:44px">
+    <div class="card"><h3><span class="num">1</span>Timeline &amp; estimate</h3><p>Turn the brief into milestones with an effort and cost estimate the user can adjust.</p></div>
+    <div class="card"><h3><span class="num">2</span>Version compare</h3><p>History already saves every revision; next is a side-by-side view of exactly what changed between versions.</p></div>
+    <div class="card"><h3><span class="num">3</span>Client share link</h3><p>A shareable page where the client can review, comment on and approve the brief; PDF/DOCX export.</p></div>
+  </div>
+  <p class="lead" style="margin-top:46px"><b>Future scope:</b> templates for common project types (website, app, design), Hindi input and output, and integrations with email and project-management tools.</p>
+  <div class="foot"><span>BriefReady | Team anushkaj2100 | CodeWarriors India 2026</span><span>9</span></div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="kick">Round 2 deliverables</div>
+  <h2>Submission links &amp; impact</h2>
+  <div style="margin-top:30px">
+    <div class="link"><b>Live project link</b><span>{{LIVE_URL}}</span></div>
+    <div class="link"><b>GitHub repository</b><span>https://github.com/ajain023-tech/BriefReady</span></div>
+    <div class="link"><b>Demo video</b><span>{{VIDEO_URL}}</span></div>
+  </div>
+  <h3 style="font-size:20px;margin:34px 0 14px">Impact</h3>
+  <ul class="b">
+    <li>Turns a vague request into a usable brief in seconds instead of hours</li>
+    <li>Catches missing requirements before work starts, cutting rework and scope disputes</li>
+    <li>Free and simple enough for students and first-time freelancers; works with Hinglish messages</li>
+  </ul>
+  <div class="foot"><span>BriefReady | Team anushkaj2100 | CodeWarriors India 2026</span><span>10</span></div>
+</section>
+
+</body>
+</html>

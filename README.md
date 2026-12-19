@@ -7,7 +7,7 @@ BriefReady is a full-stack web app with an AI agent at its core. Freelancers, ag
 > Built for **CodeWarriors India 2026** · Tracks: **Agentic AI** + **Full-Stack Product Engineering**
 > Team **anushkaj2100** — Anushka Jain (team leader, backend & AI) · Yug Thakral (frontend)
 
-**Live demo:** _add your Vercel link here_
+**Live demo:** _add your Vercel link here_ · **Round 2 PDF:** [docs/BriefReady_Round2_Project.pdf](docs/BriefReady_Round2_Project.pdf) · **Submission text:** [SUBMISSION.md](SUBMISSION.md)
 
 ![BriefReady brief view](docs/screenshots/brief.png)
 
@@ -76,7 +76,8 @@ BriefReady/
 │   │   ├── routes/         auth, briefs
 │   │   └── middleware/     JWT auth
 │   └── test/               agent tests (node --test)
-├── docs/                   hackathon project PDF
+├── docs/                   Round 2 project PDF, screenshots
+│   └── pdf/                PDF source (project.html) + build_pdf.py
 └── render.yaml             Render blueprint for the API
 ```
 
@@ -113,6 +114,8 @@ npm run dev               # http://localhost:5173
 ```
 
 Run the agent tests: `cd server && npm test`
+
+Rebuild the project PDF with your links: `python docs/pdf/build_pdf.py --live https://YOUR-APP.vercel.app` (needs `pip install playwright && playwright install chromium`)
 
 ## Deploy
 
