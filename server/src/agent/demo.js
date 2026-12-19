@@ -31,7 +31,10 @@ const FEATURES = [
   ['Product catalogue', /catalog|catalogue|products?|menu/],
   ['Shopping cart', /cart/],
   ['Search & filters', /search|filter/],
-  ['Contact form / enquiries', /contact|enquir|inquir|whatsapp/],
+  ['Online ordering', /\border(?:s|ing)?\b[a-z ]{0,20}online|online order|place (?:an )?orders?/],
+  ['Pickup / delivery options', /pick ?up|home delivery|deliver(?:y|ies) (?:option|slot|charge)/],
+  ['WhatsApp integration', /whatsapp/],
+  ['Contact form / enquiries', /contact|enquir|inquir/],
   ['Blog / content pages', /blog|articles?|news/],
   ['Image gallery', /gallery|photos|portfolio/],
   ['Notifications', /notification|sms|email alerts?|reminder/],
@@ -83,11 +86,18 @@ export function extractDemo(raw) {
   let m;
   while ((m = userRe.exec(raw)) && targetUsers.length < 4) targetUsers.push(cap(m[1].trim()));
 
+  // Plain-language "users are ..." / "customers will be ..." statements
+  const userIsRe = /\b(?:users|customers|audience|target audience|clients)\s+(?:are|will be|is|would be)\s+(?:mostly\s+|mainly\s+)?([^.\n]{3,70})/gi;
+  while ((m = userIsRe.exec(raw)) && targetUsers.length < 4) targetUsers.push(cap(m[1].trim()));
+
   const constraints = sents
     .filter((s) => has(s, /\b(must|only|cannot|can't|without|limited|existing|mobile[- ]friendly|responsive|simple|easy to use|no more than|at least|compatible|secure)\b/))
     .map(cap)
     .filter((s) => !goals.includes(s))
     .slice(0, 5);
+  if (/\b(?:phones?|mobiles?|mobile[- ]friendly|responsive)\b/i.test(raw) && !/mobile app|android|ios/i.test(raw)) {
+    constraints.unshift('Must work well on mobile phones (responsive design)');
+  }
 
   const overview = sents.filter((s) => !isLogistics(s)).slice(0, 2).map(cap).join(' ');
   return {

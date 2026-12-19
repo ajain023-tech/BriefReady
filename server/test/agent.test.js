@@ -47,3 +47,12 @@ test('normalizeBrief survives garbage input', () => {
 test('parseJson handles fenced JSON', () => {
   assert.deepEqual(parseJson('```json\n{"a":1}\n```'), { a: 1 });
 });
+
+test('demo engine picks up ordering, WhatsApp, mobile and plain "users are" lines', async () => {
+  const r = await analyze(`Need a site for my cafe where people can order online for pickup and message us on WhatsApp.
+It must look good on phones. Customers are mostly college students nearby.`);
+  assert.ok(r.brief.scopeIn.includes('Online ordering'));
+  assert.ok(r.brief.scopeIn.includes('WhatsApp integration'));
+  assert.ok(r.brief.constraints.some((c) => /mobile/i.test(c)));
+  assert.ok(r.brief.targetUsers.some((u) => /college students/i.test(u)));
+});
