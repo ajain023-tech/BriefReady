@@ -1,4 +1,6 @@
-const BASE = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '');
+// Same origin in production (frontend and API deployed together on Vercel);
+// set VITE_API_URL only when the API lives on another host (e.g. Render).
+const BASE = (import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '')).replace(/\/$/, '');
 
 const store = {
   get(k) {

@@ -14,11 +14,13 @@ export function createApp() {
     .map((s) => s.trim().replace(/\/$/, ''))
     .filter(Boolean);
   app.use(
-    cors({
-      origin(origin, cb) {
-        if (!origin || origins.includes('*') || origins.includes(origin)) return cb(null, true);
-        cb(new Error(`Origin ${origin} not allowed`));
-      },
+    cors((req, cb) => {
+      const origin = req.headers.origin;
+      const host = req.headers['x-forwarded-host'] || req.headers.host;
+      // Allowed: no origin, same origin (frontend + API on one domain), or a listed origin
+      const sameOrigin = origin && host && origin.replace(/^https?:\/\//, '') === host;
+      if (!origin || sameOrigin || origins.includes('*') || origins.includes(origin)) return cb(null, { origin: true });
+      cb(new Error(`Origin ${origin} not allowed`));
     })
   );
   app.use(express.json({ limit: '200kb' }));

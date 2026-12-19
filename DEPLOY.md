@@ -1,4 +1,15 @@
-# Deploying BriefReady (free tiers, ~20 minutes)
+# Deploying BriefReady
+
+## Option A (recommended): one Vercel project, frontend + API together
+
+The repo root is set up for Vercel: `vercel.json` builds the React app from `client/` and serves the Express API from `api/index.js` as a serverless function on the same domain. No Render, no CORS setup, no 30-50 s cold start.
+
+1. Get a MongoDB connection string (step 1 below) and, optionally, a Gemini key (step 2 below).
+2. Vercel → **Add New → Project** → import `BriefReady`. Leave **Root Directory** as the repo root (`./`); the build settings come from `vercel.json`.
+3. **Environment variables:** `MONGODB_URI`, `JWT_SECRET` (any long random text), `GEMINI_API_KEY`, `GEMINI_MODEL` = `gemini-2.5-flash`. Do **not** set `VITE_API_URL`.
+4. **Deploy.** Check `https://YOUR-APP.vercel.app/api/health` shows `"ok":true`.
+
+## Option B: Vercel (frontend) + Render (backend), free tiers, ~20 minutes
 
 You'll set up three things in this order: **database → backend → frontend**.
 
