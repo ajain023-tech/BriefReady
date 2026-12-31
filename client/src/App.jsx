@@ -5,6 +5,7 @@ import Landing from './pages/Landing.jsx';
 import AuthPage from './pages/AuthPage.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import NewBrief from './pages/NewBrief.jsx';
+import SharedBrief from './pages/SharedBrief.jsx';
 import BriefView from './pages/BriefView.jsx';
 
 function Navbar({ user, onLogout }) {
@@ -59,10 +60,11 @@ export default function App() {
           <Route path="/register" element={user ? <Navigate to="/" /> : <AuthPage mode="register" onAuth={onAuth} />} />
           <Route path="/briefs/new" element={priv(<NewBrief />)} />
           <Route path="/briefs/:id" element={priv(<BriefView />)} />
+          <Route path="/s/:token" element={<SharedBrief />} />
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>
       </main>
-      <footer className="footer">BriefReady · Team anushkaj2100 · CodeWarriors India 2026</footer>
+      <footer className="footer">BriefReady · Anushka Jain and Yug Thakral</footer>
     </>
   );
 }

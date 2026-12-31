@@ -3,6 +3,9 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api.js';
 import Completeness from '../components/Completeness.jsx';
 import ListEditor from '../components/ListEditor.jsx';
+import PlanTab from '../components/PlanTab.jsx';
+import ShareTab from '../components/ShareTab.jsx';
+import CompareVersions from '../components/CompareVersions.jsx';
 import { SECTIONS, toMarkdown, questionsMessage, download } from '../exportBrief.js';
 
 const LABEL = Object.fromEntries(SECTIONS.map(([k, l]) => [k, l]));
@@ -129,7 +132,7 @@ export default function BriefView() {
       {error && <div className="alert">{error}</div>}
 
       <div className="tabs no-print">
-        {[['brief', 'Brief'], ['export', 'Export'], ['history', `History (${doc.versions.length})`], ['source', 'Original request']].map(([k, l]) => (
+        {[['brief', 'Brief'], ['plan', 'Timeline & cost'], ['share', 'Client link'], ['export', 'Export'], ['history', `History (${doc.versions.length})`], ['source', 'Original request']].map(([k, l]) => (
           <button key={k} className={`tab ${tab === k ? 'on' : ''}`} onClick={() => setTab(k)}>{l}</button>
         ))}
       </div>
@@ -205,6 +208,9 @@ export default function BriefView() {
         </div>
       )}
 
+      {tab === 'plan' && <PlanTab id={id} dirty={dirty} updatedAt={doc.updatedAt} />}
+      {tab === 'share' && <ShareTab doc={doc} dirty={dirty} onChange={load} onCopy={copy} />}
+
       {tab === 'export' && (
         <div className="card">
           <div className="row wrap gap no-print">
@@ -236,6 +242,7 @@ export default function BriefView() {
 
       {tab === 'history' && (
         <div className="card">
+          <CompareVersions versions={doc.versions} />
           <ol className="history">
             {[...doc.versions].reverse().map((v, i) => (
               <li key={i}>
