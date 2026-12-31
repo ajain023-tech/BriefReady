@@ -1,9 +1,11 @@
+import crypto from 'node:crypto';
 import { Router } from 'express';
 import mongoose from 'mongoose';
 import Brief from '../models/Brief.js';
 import { requireAuth } from '../middleware/auth.js';
 import { analyze, review, refine } from '../agent/briefAgent.js';
 import { normalizeBrief, scoreCompleteness } from '../agent/schema.js';
+import { buildEstimate, changeOrder } from '../agent/estimate.js';
 
 const router = Router();
 router.use(requireAuth);
@@ -141,6 +143,63 @@ router.post('/:id/review', async (req, res, next) => {
     doc.gaps = rv.gaps;
     doc.questions = [...answeredQs, ...rv.questions];
     doc.completeness = rv.completeness;
+    await doc.save();
+    res.json({ brief: doc });
+  } catch (e) {
+    next(e);
+  }
+});
+
+// Timeline and cost, plus the change order once the client has approved a version
+const planOf = (doc) => {
+  const brief = doc.brief.toObject();
+  return {
+    estimate: buildEstimate(brief, doc.estimate || {}),
+    changeOrder: doc.approval?.at ? changeOrder(doc.approval.brief, brief, doc.estimate || {}) : null,
+  };
+};
+
+router.get('/:id/plan', async (req, res, next) => {
+  try {
+    const doc = await ownBrief(req, res);
+    if (doc) res.json(planOf(doc));
+  } catch (e) {
+    next(e);
+  }
+});
+
+router.put('/:id/plan', async (req, res, next) => {
+  try {
+    const doc = await ownBrief(req, res);
+    if (!doc) return;
+    const { rate, hoursPerWeek, items } = req.body || {};
+    const e = buildEstimate(doc.brief.toObject(), { rate, hoursPerWeek, items: Array.isArray(items) ? items.slice(0, 50) : [] });
+    doc.estimate = { rate: e.rate, hoursPerWeek: e.hoursPerWeek, items: e.items };
+    await doc.save();
+    res.json(planOf(doc));
+  } catch (e) {
+    next(e);
+  }
+});
+
+// Client link: on (reuses the token), or off (old link stops working at once)
+router.post('/:id/share', async (req, res, next) => {
+  try {
+    const doc = await ownBrief(req, res);
+    if (!doc) return;
+    doc.share = { token: doc.share?.token || crypto.randomBytes(24).toString('hex'), showEstimate: Boolean(req.body?.showEstimate) };
+    await doc.save();
+    res.json({ brief: doc });
+  } catch (e) {
+    next(e);
+  }
+});
+
+router.delete('/:id/share', async (req, res, next) => {
+  try {
+    const doc = await ownBrief(req, res);
+    if (!doc) return;
+    doc.share = { token: undefined, showEstimate: false };
     await doc.save();
     res.json({ brief: doc });
   } catch (e) {

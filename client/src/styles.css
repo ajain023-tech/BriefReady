@@ -172,3 +172,27 @@ textarea { resize: vertical; }
   body, .card { background: #fff; border: 0; }
   .container { padding: 0; }
 }
+
+/* timeline, client link, compare */
+select { width: 100%; font: inherit; border: 1px solid var(--line); border-radius: 8px; padding: .55rem .7rem; background: #fff; color: var(--ink); }
+.check { width: auto; }
+.notice { background: #fff8eb; color: #92520a; border-radius: 8px; padding: .6rem .8rem; margin-bottom: 1rem; }
+.plan { display: grid; gap: 1rem; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.stats b { display: block; font-size: 1.6rem; color: var(--navy); }
+.stats span { color: var(--muted); font-size: .85rem; }
+.ok { color: #12813c; font-weight: 600; }
+.over { color: var(--red); font-weight: 600; }
+.milestones { padding-left: 1.2rem; }
+.milestones li { padding: .35rem 0; }
+.milestones span { display: block; color: var(--muted); font-size: .9rem; }
+.effort { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .4rem 0; border-bottom: 1px solid var(--line); }
+.effort input { width: 90px; }
+.changes { list-style: none; padding: 0; margin: .8rem 0; display: grid; gap: .7rem; }
+.changes .add { color: #12813c; }
+.changes .del { color: var(--red); text-decoration: line-through; }
+.lock { background: #fff8eb; border-color: #f3d9a4; }
+.compare-box { padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.comment { padding: .6rem 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.shared h2 { font-size: 1.05rem; }
+.shared label { display: block; margin-bottom: .6rem; }

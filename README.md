@@ -38,6 +38,10 @@ Every AI output is validated and normalized against the brief schema before it i
 - Fully editable brief (every section, add/remove items)
 - Completeness score
 - Version history of every change
+- **Timeline & cost**: effort per feature, milestones, week by week, and a check against the stated budget; every number is editable
+- **Client link**: the client reads, comments on and approves the brief without an account; the raw request is never shown
+- **Scope Lock**: after approval, any change appears as a change order with extra hours and cost
+- **Version compare**: what was added and removed between any two versions
 - Export: copy as Markdown, download `.md`, print / save as PDF
 - Accounts with secure login (bcrypt + JWT); briefs saved per user
 
@@ -94,6 +98,10 @@ BriefReady/
 | POST | `/api/briefs/:id/refine` | Merge client answers, re-review |
 | POST | `/api/briefs/:id/review` | Re-run the agent's quality check |
 | DELETE | `/api/briefs/:id` | Delete brief |
+| GET / PUT | `/api/briefs/:id/plan` | Estimate, milestones and change order / save rate and hours |
+| POST / DELETE | `/api/briefs/:id/share` | Turn the client link on / off |
+| GET | `/api/share/:token` | Client view (public) |
+| POST | `/api/share/:token/comments`, `/approve` | Client comment / approval of the version on screen |
 
 ## Run locally
 
@@ -121,11 +129,11 @@ Rebuild the project PDF with your links: `python docs/pdf/build_pdf.py --live ht
 
 See **[DEPLOY.md](DEPLOY.md)** for step-by-step instructions (MongoDB Atlas → Render → Vercel, all free tiers).
 
-## Roadmap (Round 3)
+## Roadmap
 
-1. **Timeline & estimate** — milestones with an adjustable effort and cost estimate
-2. **Version compare** — side-by-side view of what changed between revisions
-3. **Client share link** — client can review, comment on and approve the brief; PDF/DOCX export
+1. **PDF / DOCX export** of the approved brief and change orders
+2. **Team workspaces** with shared briefs and roles
+3. **API** to create briefs from a form, CRM or WhatsApp
 
 ## Team
 

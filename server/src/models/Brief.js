@@ -37,6 +37,11 @@ const versionSchema = new mongoose.Schema(
   { _id: false }
 );
 
+const commentSchema = new mongoose.Schema(
+  { name: String, field: { type: String, default: '' }, text: String, createdAt: { type: Date, default: Date.now } },
+  { _id: false }
+);
+
 const briefSchema = new mongoose.Schema(
   {
     user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, index: true },
@@ -48,6 +53,14 @@ const briefSchema = new mongoose.Schema(
     questions: { type: [questionSchema], default: [] },
     completeness: { type: Number, default: 0 },
     engine: { type: String, default: 'demo' },
+    estimate: {
+      rate: Number,
+      hoursPerWeek: Number,
+      items: { type: [new mongoose.Schema({ name: String, hours: Number }, { _id: false })], default: [] },
+    },
+    share: { token: { type: String, index: true, sparse: true }, showEstimate: { type: Boolean, default: false } },
+    comments: { type: [commentSchema], default: [] },
+    approval: { name: String, at: Date, brief: briefContent },
     versions: { type: [versionSchema], default: [] },
   },
   { timestamps: true }

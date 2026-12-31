@@ -3,6 +3,7 @@ import cors from 'cors';
 import rateLimit from 'express-rate-limit';
 import authRoutes from './routes/auth.js';
 import briefRoutes from './routes/briefs.js';
+import shareRoutes from './routes/share.js';
 import { geminiEnabled } from './agent/gemini.js';
 
 export function createApp() {
@@ -33,7 +34,10 @@ export function createApp() {
   app.use('/api/briefs', rateLimit({ windowMs: 60_000, limit: 30, standardHeaders: true, legacyHeaders: false }));
   app.use('/api/auth', rateLimit({ windowMs: 60_000, limit: 20, standardHeaders: true, legacyHeaders: false }));
 
+  app.use('/api/share', rateLimit({ windowMs: 60_000, limit: 40, standardHeaders: true, legacyHeaders: false }));
+
   app.use('/api/auth', authRoutes);
+  app.use('/api/share', shareRoutes);
   app.use('/api/briefs', briefRoutes);
 
   app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
